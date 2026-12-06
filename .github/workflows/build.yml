@@ -1,0 +1,40 @@
+name: Build iOS IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+
+      - name: Generar proyecto de Xcode
+        run: xcodegen generate
+
+      - name: Compilar App sin firma
+        run: |
+          xcodebuild -project IphoneScreenSender.xcodeproj \
+            -scheme IphoneScreenSender \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Empaquetar archivo .ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/IphoneScreenSender.app Payload/
+          zip -r IphoneScreenSender.ipa Payload
+
+      - name: Subir IPA listo para descargar
+        uses: actions/upload-artifact@v4
+        with:
+          name: IphoneScreenSender-IPA
+          path: IphoneScreenSender.ipa
