@@ -1,0 +1,27 @@
+name: IphoneScreenSender
+options:
+  bundleIdPrefix: com.tuusuario
+targets:
+  IphoneScreenSender:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: App
+    dependencies:
+      - target: BroadcastExtension
+    settings:
+      base:
+        INFOPLIST_FILE: App/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.tuusuario.IphoneScreenSender
+
+  BroadcastExtension:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: BroadcastExtension
+    settings:
+      base:
+        INFOPLIST_FILE: BroadcastExtension/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.tuusuario.IphoneScreenSender.BroadcastExtension
